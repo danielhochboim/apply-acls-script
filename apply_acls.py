@@ -108,7 +108,6 @@ def fetch_actual_acls(admin: AdminClient) -> list[AclBinding]:
         operation=AclOperation.ANY,
         permission_type=AclPermissionType.ANY,
     )
-    print(admin.describe_acls(wildcard).result())
     return admin.describe_acls(wildcard).result()
 
 
@@ -162,7 +161,6 @@ def sync_acls(desired: list[AclBinding], dry_run: bool = False) -> None:
                 fail += 1
 
     if to_delete:
-        print(to_delete)
         filters = [
             AclBindingFilter(
                 restype=a.restype,
