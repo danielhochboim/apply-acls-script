@@ -1,0 +1,17 @@
+
+app1:
+  topics:
+    - name: orders
+      pattern: LITERAL
+      ops: [READ, DESCRIBE]
+
+  groups:
+    - name: orders-cg
+      pattern: LITERAL
+      ops: [READ]
+
+
+
+admin:
+  cluster:
+    - ops: [ALTER, DESCRIBE]
